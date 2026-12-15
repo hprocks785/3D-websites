@@ -1,0 +1,11 @@
+{
+  "title": "Futuristic Car Website - Three.js Powered",
+  "description": "Explore a realistic 3D car model rendered with WebGL on a clean webpage, ideal for automotive enthusiasts and interactive design showcases.",
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}
