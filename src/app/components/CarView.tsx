@@ -5,43 +5,59 @@ import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { DRACOLoader } from 'three/examples/jsm/loaders/DRACOLoader.js';
 import { RGBELoader } from 'three/examples/jsm/loaders/RGBELoader.js';
 import { motion, AnimatePresence } from 'motion/react';
-import { X, ChevronRight } from 'lucide-react';
-import { ImageWithFallback } from './figma/ImageWithFallback';
-import ferrariLogo from "../../imports/Ferrari-Logo.svg.png";
+import { X, ChevronRight, ArrowDown } from 'lucide-react';
+import { PROFILE } from '../data/portfolioData';
 
 interface HotspotData {
   id: string;
   position: THREE.Vector3;
+  eyebrow: string;
   title: string;
   description: string;
+  sectionId: string;
 }
 
 const HOTSPOTS: HotspotData[] = [
   {
     id: 'tyre',
     position: new THREE.Vector3(1.2, 0.4, 1.2),
-    title: 'Tyre',
-    description: 'State of the art suspension and 19inch tyres for better road grip'
+    eyebrow: 'CS Foundation',
+    title: 'Core Stack',
+    description: 'B.Tech CSE at KIIT (9.21 CGPA) with strong command over Java, Python, C/C++, SQL, DSA, OS, DBMS, and Networks.',
+    sectionId: 'skills'
   },
   {
     id: 'interior',
     position: new THREE.Vector3(0, 0.9, 0),
-    title: 'Interior',
-    description: 'Beautifully crafted natural leather interiors with intuitive displays and seamless controls'
+    eyebrow: 'Summer 2025',
+    title: 'IIT (BHU) ML',
+    description: '6-week Machine Learning Research Internship under Dr. Bidyut Kumar Patra focusing on Neural Networks, CNNs, and Transformers.',
+    sectionId: 'experience'
   },
   {
     id: 'headlight',
     position: new THREE.Vector3(0.8, 0.6, 1.8),
-    title: 'Headlight',
-    description: 'Meticulously designed headlights with automatic brightness control based on environment.'
+    eyebrow: 'Engineering Builds',
+    title: 'Projects',
+    description: 'Academic Literature Synthesis Pipeline (UN SDG 5 & 10) via Crossref & Semantic Scholar APIs, plus MLSA Cyber Domain Project.',
+    sectionId: 'projects'
   },
   {
     id: 'door',
     position: new THREE.Vector3(1.3, 0.8, -0.4),
-    title: 'Door',
-    description: 'Butterfly doors that open up to reveal the iconic Ferrari silhouette'
+    eyebrow: 'Community & Impact',
+    title: 'Leadership',
+    description: 'Co-Lead at GeeksforGeeks KIIT, POC at IoT Labs, MLSA Cyber Security Member, Cyber Peace Corps, and NSS Volunteer.',
+    sectionId: 'leadership'
   }
 ];
+
+const scrollToSection = (id: string) => {
+  const el = document.getElementById(id);
+  if (el) {
+    el.scrollIntoView({ behavior: 'smooth' });
+  }
+};
 
 export const CarView: React.FC = () => {
   const containerRef = useRef<HTMLDivElement>(null);
@@ -400,7 +416,16 @@ export const CarView: React.FC = () => {
     };
   }, []);
 
-  const titleWords = "Start Your Engines".split(" ");
+  const titleWords = PROFILE.name.split(" ");
+
+  const navItems = [
+    { label: 'About', id: 'about' },
+    { label: 'Experience', id: 'experience' },
+    { label: 'Projects', id: 'projects' },
+    { label: 'Skills', id: 'skills' },
+    { label: 'Leadership', id: 'leadership' },
+    { label: 'Contact', id: 'contact' },
+  ];
 
   return (
     <div className="relative w-full h-screen overflow-hidden bg-[#000000]">
@@ -439,40 +464,61 @@ export const CarView: React.FC = () => {
         
         <motion.p
           initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 0.7, y: 0 }}
-          transition={{ duration: 1, delay: 1.2 }}
-          className="text-white text-xs md:text-sm tracking-[0.8em] uppercase font-light"
+          animate={{ opacity: 0.75, y: 0 }}
+          transition={{ duration: 1, delay: 1.0 }}
+          className="text-white text-[10px] md:text-xs tracking-[0.45em] md:tracking-[0.65em] uppercase font-light text-center px-6"
           style={{ fontFamily: "'Inter', sans-serif" }}
         >
-          welcome to the world of Ferrari
+          {PROFILE.tagline}
         </motion.p>
       </div>
 
       {/* Bottom Navigation */}
-      <div className="absolute bottom-12 left-0 w-full flex justify-center px-10 z-20">
-        <div className="w-full max-w-4xl border-t border-white/10 pt-8 flex items-center">
-          {/* Logo on the left */}
-          <div className="flex-none">
-            <ImageWithFallback 
-              src={ferrariLogo} 
-              alt="Ferrari Logo" 
-              className="h-10 w-auto object-contain opacity-80 hover:opacity-100 transition-opacity"
-            />
-          </div>
-          
+      <div className="absolute bottom-8 md:bottom-12 left-0 w-full flex justify-center px-4 md:px-10 z-20">
+        <div className="w-full max-w-5xl border-t border-white/10 pt-6 md:pt-8 flex flex-wrap items-center justify-between gap-4">
+          {/* Monogram on the left */}
+          <button
+            onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+            className="flex items-center gap-3 group cursor-pointer outline-none"
+            aria-label="Harsh Pal Home"
+          >
+            <div
+              className="h-10 w-10 rounded-xl border border-red-600/40 bg-white/5 flex items-center justify-center text-white font-black italic text-sm tracking-tighter group-hover:border-red-600 group-hover:bg-red-600/20 transition-all"
+              style={{ fontFamily: "'Syncopate', sans-serif" }}
+            >
+              HP
+            </div>
+            <span className="hidden lg:inline-flex items-center gap-2 text-[9px] uppercase tracking-[0.3em] text-white/50 font-bold">
+              <span className="w-1.5 h-1.5 rounded-full bg-red-600 animate-pulse" />
+              {PROFILE.roleBadge}
+            </span>
+          </button>
+
           {/* Centered Navigation */}
-          <nav className="flex-1 flex gap-12 justify-center mr-10">
-            {['Racing', 'Collections', 'About Us'].map((item) => (
+          <nav className="flex flex-wrap gap-4 md:gap-8 justify-center">
+            {navItems.map((item) => (
               <motion.button
-                key={item}
+                key={item.id}
+                onClick={() => scrollToSection(item.id)}
                 whileHover={{ opacity: 1, scale: 1.05, color: '#ff0000' }}
-                className="text-white opacity-40 text-xs font-bold uppercase tracking-[0.4em] transition-all cursor-pointer outline-none"
+                className="text-white opacity-50 text-[10px] md:text-xs font-bold uppercase tracking-[0.25em] md:tracking-[0.35em] transition-all cursor-pointer outline-none"
                 style={{ fontFamily: "'Inter', sans-serif" }}
               >
-                {item}
+                {item.label}
               </motion.button>
             ))}
           </nav>
+
+          {/* Scroll indicator */}
+          <motion.button
+            onClick={() => scrollToSection('about')}
+            animate={{ y: [0, 4, 0] }}
+            transition={{ duration: 2, repeat: Infinity, ease: 'easeInOut' }}
+            className="hidden sm:flex items-center gap-2 text-[10px] uppercase tracking-[0.3em] text-white/50 hover:text-red-500 transition-colors cursor-pointer"
+          >
+            <span>Explore</span>
+            <ArrowDown className="w-3.5 h-3.5 text-red-600" />
+          </motion.button>
         </div>
       </div>
 
@@ -501,7 +547,9 @@ export const CarView: React.FC = () => {
               <div className="space-y-6">
                 <div className="flex items-center gap-3">
                   <div className="w-8 h-px bg-red-600" />
-                  <span className="text-red-600 font-bold uppercase tracking-[0.5em] text-[10px]">Active Specs</span>
+                  <span className="text-red-600 font-bold uppercase tracking-[0.5em] text-[10px]">
+                    {activeHotspot.eyebrow}
+                  </span>
                 </div>
                 
                 <h2 
@@ -516,10 +564,15 @@ export const CarView: React.FC = () => {
                 </p>
                 
                 <div className="pt-8">
-                  <button 
-                    className="w-full group bg-white text-black font-black py-5 rounded-2xl hover:bg-red-600 hover:text-white transition-all flex items-center justify-center gap-3 uppercase tracking-widest text-xs"
+                  <button
+                    onClick={() => {
+                      const target = activeHotspot.sectionId;
+                      setActiveHotspot(null);
+                      setTimeout(() => scrollToSection(target), 150);
+                    }}
+                    className="w-full group bg-white text-black font-black py-5 rounded-2xl hover:bg-red-600 hover:text-white transition-all flex items-center justify-center gap-3 uppercase tracking-widest text-xs cursor-pointer"
                   >
-                    View Data
+                    Explore Section
                     <ChevronRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
                   </button>
                 </div>
@@ -532,7 +585,7 @@ export const CarView: React.FC = () => {
       {/* Decorative Elements */}
       <div className="absolute right-10 top-1/2 -translate-y-1/2 flex flex-col gap-8 opacity-20 pointer-events-none">
         <div className="w-px h-32 bg-gradient-to-b from-transparent via-red-600 to-transparent" />
-        <span className="text-white text-[10px] uppercase tracking-[1em] rotate-90 whitespace-nowrap">AERODYNAMICS v4.5</span>
+        <span className="text-white text-[10px] uppercase tracking-[1em] rotate-90 whitespace-nowrap">PORTFOLIO v2.6 · KIIT CSE</span>
         <div className="w-px h-32 bg-gradient-to-b from-transparent via-red-600 to-transparent" />
       </div>
     </div>
